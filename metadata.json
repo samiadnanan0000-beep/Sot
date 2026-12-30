@@ -1,0 +1,6 @@
+{
+  "name": "مساعدي الذكي",
+  "description": "وكيل ذكاء اصطناعي صوتي باللغة العربية ينفذ الأوامر على الهاتف عبر Gemini Function Calling وخدمة إمكانية الوصول.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

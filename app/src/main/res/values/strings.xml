@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">مساعدي الذكي</string>
+    <string name="accessibility_service_label">مساعدي الذكي - التحكم بالشاشة</string>
+    <string name="accessibility_service_description">يتيح هذا الإذن لتطبيق مساعدي الذكي قراءة عناصر الشاشة الحالية وتنفيذ النقرات والكتابة والتمرير وإرسال الرسائل نيابةً عنك عند إصدار أمر صوتي.</string>
+    <string name="tab_assistant">الوكيل</string>
+    <string name="tab_settings">الإعدادات</string>
+    <string name="mic_listen_desc">بدء الاستماع الصوتي</string>
+    <string name="mic_stop_desc">إيقاف الاستماع الصوتي</string>
+    <string name="send_command_desc">إرسال الأمر النصي</string>
+    <string name="clear_history_desc">مسح سجل الأوامر</string>
+    <string name="settings_open_desc">فتح الإعدادات</string>
+    <string name="navigate_back_desc">رجوع</string>
+    <string name="toggle_key_visibility_desc">إظهار أو إخفاء مفتاح API</string>
+</resources>
