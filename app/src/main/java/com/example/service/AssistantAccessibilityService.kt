@@ -3,6 +3,7 @@ package com.example.service
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.GestureDescription
 import android.graphics.Path
+import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import android.view.accessibility.AccessibilityEvent
@@ -250,7 +251,11 @@ class AssistantAccessibilityService : AccessibilityService() {
             val node = queue.removeFirst()
             visited++
             if (node.isEditable) {
-                val hint = node.hintText?.toString().orEmpty().normalizeArabic()
+                val hint = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    node.hintText?.toString().orEmpty().normalizeArabic()
+                } else {
+                    ""
+                }
                 val text = node.text?.toString().orEmpty().normalizeArabic()
                 val desc = node.contentDescription?.toString().orEmpty().normalizeArabic()
                 if (hint.contains(normalizedTarget) ||
