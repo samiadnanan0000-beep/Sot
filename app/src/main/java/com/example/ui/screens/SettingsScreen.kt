@@ -188,7 +188,7 @@ fun SettingsScreen(
                                 .fillMaxWidth()
                                 .testTag("api_key_input"),
                             label = { Text("Gemini API Key") },
-                            placeholder = { Text("AIza...") },
+                            placeholder = { Text("AQ... أو AIza...") },
                             singleLine = true,
                             textStyle = MaterialTheme.typography.bodyMedium.copy(
                                 fontFamily = FontFamily.Monospace

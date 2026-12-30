@@ -5,12 +5,14 @@ import android.content.SharedPreferences
 import android.util.Log
 import androidx.security.crypto.EncryptedSharedPreferences
 import androidx.security.crypto.MasterKey
+import com.example.BuildConfig
 import com.example.model.SpeechLocaleOption
 import com.example.model.ThemeMode
 
 /**
  * تخزين آمن محلي لإعدادات المستخدم ومفتاح Gemini API باستخدام EncryptedSharedPreferences.
- * يتم استثناء ملف التخزين المشفّر من النسخ الاحتياطي السحابي لضمان سلامة مفاتيح Keystore.
+ * عند عدم إدخال مفتاح يدوياً داخل التطبيق، يتم الرجوع بأمان إلى BuildConfig.GEMINI_API_KEY
+ * المحقون وقت البناء من متغيرات البيئة الآمنة (.env / Secrets).
  */
 class SecurePreferences(context: Context) {
 
@@ -21,6 +23,19 @@ class SecurePreferences(context: Context) {
         set(value) {
             prefs.edit().putString(KEY_GEMINI_API_KEY, value.trim()).apply()
         }
+
+    fun getBuildConfigApiKey(): String {
+        val raw = BuildConfig.GEMINI_API_KEY.trim()
+        return if (raw.isEmpty() || raw == PLACEHOLDER_API_KEY) "" else raw
+    }
+
+    fun getEffectiveApiKey(): String {
+        return apiKey.ifBlank { getBuildConfigApiKey() }
+    }
+
+    fun isUsingBuildConfigKey(): Boolean {
+        return apiKey.isBlank() && getBuildConfigApiKey().isNotBlank()
+    }
 
     var modelName: String
         get() = prefs.getString(KEY_GEMINI_MODEL, DEFAULT_MODEL).orEmpty()
@@ -96,6 +111,7 @@ class SecurePreferences(context: Context) {
         private const val KEY_SPEAK_REPLIES = "speak_replies"
         private const val KEY_SPEECH_LOCALE = "speech_locale"
         private const val KEY_THEME_MODE = "theme_mode"
+        private const val PLACEHOLDER_API_KEY = "MY_GEMINI_API_KEY"
         const val DEFAULT_MODEL = "gemini-2.5-flash"
     }
 }

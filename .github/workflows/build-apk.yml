@@ -83,6 +83,8 @@ jobs:
           gradle-home-cache-cleanup: true
 
       - name: Prepare signing keystore & environment files
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           # استعادة debug.keystore من النسخة المشفّرة أو إنشاؤه تلقائياً لتفادي أخطاء التوقيع
           if [ -f debug.keystore.base64 ]; then
@@ -94,8 +96,10 @@ jobs:
               -dname "CN=Android Debug,O=Android,C=US"
           fi
 
-          # التأكد من وجود ملف .env لتفادي أي خطأ في إضافة Secrets Gradle Plugin
-          if [ ! -f .env ]; then
+          # إنشاء ملف .env وحقن مفتاح Gemini API من أسرار GitHub إن كان مضافاً
+          if [ -n "$GEMINI_API_KEY" ]; then
+            printf 'GEMINI_API_KEY=%s\n' "$GEMINI_API_KEY" > .env
+          elif [ ! -f .env ]; then
             touch .env
           fi
 

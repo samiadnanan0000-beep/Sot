@@ -45,7 +45,7 @@ class AssistantViewModel(application: Application) : AndroidViewModel(applicatio
 
     private val _uiState = MutableStateFlow(
         AssistantUiState(
-            hasApiKey = securePrefs.apiKey.isNotBlank(),
+            hasApiKey = securePrefs.getEffectiveApiKey().isNotBlank(),
             selectedModel = securePrefs.modelName,
             confirmBeforeSending = securePrefs.confirmBeforeSending,
             speakReplies = securePrefs.speakReplies,
@@ -214,7 +214,7 @@ class AssistantViewModel(application: Application) : AndroidViewModel(applicatio
         viewModelScope.launch {
             val response = geminiClient.interpretCommand(
                 userText = trimmed,
-                apiKey = securePrefs.apiKey,
+                apiKey = securePrefs.getEffectiveApiKey(),
                 modelName = securePrefs.modelName
             )
 
@@ -349,11 +349,11 @@ class AssistantViewModel(application: Application) : AndroidViewModel(applicatio
         securePrefs.apiKey = newKey
         _uiState.update {
             it.copy(
-                hasApiKey = securePrefs.apiKey.isNotBlank(),
+                hasApiKey = securePrefs.getEffectiveApiKey().isNotBlank(),
                 snackbarMessage = if (newKey.isNotBlank()) {
                     "تم حفظ مفتاح Gemini API بأمان."
                 } else {
-                    "تم مسح مفتاح API."
+                    "تم مسح المفتاح المخصص."
                 }
             )
         }
@@ -363,8 +363,12 @@ class AssistantViewModel(application: Application) : AndroidViewModel(applicatio
         securePrefs.clearApiKey()
         _uiState.update {
             it.copy(
-                hasApiKey = false,
-                snackbarMessage = "تم حذف مفتاح Gemini API من التخزين الآمن."
+                hasApiKey = securePrefs.getEffectiveApiKey().isNotBlank(),
+                snackbarMessage = if (securePrefs.isUsingBuildConfigKey()) {
+                    "تم حذف المفتاح المخصص والرجوع إلى المفتاح المدمج عبر BuildConfig."
+                } else {
+                    "تم حذف مفتاح Gemini API من التخزين الآمن."
+                }
             )
         }
     }
